@@ -13,7 +13,11 @@
 
 <p align="center">
   <a href="https://discord.com/users/960541228422815824" target="_blank">
-    <img alt="Mashiro on Discord" src="assets/discord-card.svg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/discord-card-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/discord-card-light.svg">
+      <img alt="Mashiro on Discord" src="assets/discord-card-dark.svg">
+    </picture>
   </a>
 </p>
 

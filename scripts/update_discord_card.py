@@ -97,7 +97,7 @@ ACTIVITY_HEADERS = {
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
-def activity_block(data):
+def activity_block(data, theme):
     """Rich-presence layout matching the Discord profile activity section."""
     activities = [a for a in data.get("activities", []) if a.get("type") != 4]
     custom = next(
@@ -108,9 +108,9 @@ def activity_block(data):
         text = html.escape(custom or "I'm not currently doing anything!")
         return 150, (
             f'<text x="16" y="124" font-family="{FONT}" font-size="10" '
-            f'font-weight="700" letter-spacing="1.5" fill="#949BA4">ACTIVITY</text>'
+            f'font-weight="700" letter-spacing="1.5" fill="{theme['header']}">ACTIVITY</text>'
             f'<text x="16" y="142" font-family="{FONT}" font-size="13" '
-            f'fill="#DBDEE1">{text}</text>'
+            f'fill="{theme['ink']}">{text}</text>'
         )
 
     activity = activities[0]
@@ -131,12 +131,12 @@ def activity_block(data):
         )
     if small:
         images += (
-            f'<circle cx="70" cy="188" r="13" fill="#1A1C1F"/>'
+            f'<circle cx="70" cy="188" r="13" fill="{theme['panel']}"/>'
             f'<clipPath id="activity-small"><circle cx="70" cy="188" r="11"/></clipPath>'
             f'<image href="{small}" x="59" y="177" width="22" height="22" '
             f'clip-path="url(#activity-small)"/>'
         )
-    lines = [f'<tspan font-weight="700" fill="#F2F3F5">{name}</tspan>']
+    lines = [f'<tspan font-weight="700" fill="{theme['ink']}">{name}</tspan>']
     for key in ("details", "state"):
         if activity.get(key):
             lines.append(html.escape(str(activity[key])[:56]))
@@ -157,11 +157,43 @@ def activity_block(data):
     )
     return 210, (
         f'<text x="16" y="124" font-family="{FONT}" font-size="10" '
-        f'font-weight="700" letter-spacing="1.5" fill="#949BA4">{header}</text>'
+        f'font-weight="700" letter-spacing="1.5" fill="{theme['header']}">{header}</text>'
         f"{images}"
         f'<text x="{text_x}" y="150" font-family="{FONT}" font-size="13" '
-        f'fill="#DBDEE1">{tspans}</text>'
+        f'fill="{theme['muted']}">{tspans}</text>'
     )
+
+
+THEMES = {
+    "dark": {
+        "outer": "#111214",
+        "panel": "#1A1C1F",
+        "panel_opacity": "0.94",
+        "border": "#FFFFFF",
+        "border_opacity": "0.08",
+        "ink": "#F2F3F5",
+        "muted": "#B5BAC1",
+        "header": "#949BA4",
+        "divider": "#2E3035",
+        "tag_bg": "#111214",
+        "tag_ink": "#F2F3F5",
+        "name_stroke": "none",
+    },
+    "light": {
+        "outer": "#F2F3F5",
+        "panel": "#FFFFFF",
+        "panel_opacity": "0.94",
+        "border": "#000000",
+        "border_opacity": "0.08",
+        "ink": "#2E3338",
+        "muted": "#5C5E66",
+        "header": "#6D6F78",
+        "divider": "#E3E5E8",
+        "tag_bg": "#E3E5E8",
+        "tag_ink": "#2E3338",
+        "name_stroke": "#C2185B",
+    },
+}
 
 
 def main():
@@ -189,54 +221,67 @@ def main():
         else ""
     )
     guild = user.get("primary_guild") or {}
-    tag = ""
-    if guild.get("tag") and guild.get("identity_enabled", True):
-        badge = None
-        if guild.get("badge") and guild.get("identity_guild_id"):
-            badge = optional_base64(
-                "https://cdn.discordapp.com/clan-badges/"
-                f"{guild['identity_guild_id']}/{guild['badge']}.png?size=32"
-            )
-        tag_text = html.escape(guild["tag"])
-        tag_width = 36 + 13 * len(guild["tag"])
-        badge_image = (
-            f'<image href="data:image/png;base64,{badge}" x="238" y="34" width="16" height="16"/>'
-            if badge
-            else ""
-        )
-        tag = (
-            f'<rect x="232" y="30" width="{tag_width}" height="24" rx="6" fill="#111214"/>'
-            f"{badge_image}"
-            f'<text x="258" y="46" font-family="-apple-system, BlinkMacSystemFont, '
-            f"'Segoe UI', Helvetica, Arial, sans-serif\" font-size=\"13\" "
-            f'font-weight="500" fill="#F2F3F5">{tag_text}</text>'
+    badge = None
+    if guild.get("tag") and guild.get("badge") and guild.get("identity_guild_id"):
+        badge = optional_base64(
+            "https://cdn.discordapp.com/clan-badges/"
+            f"{guild['identity_guild_id']}/{guild['badge']}.png?size=32"
         )
     status = data.get("discord_status", "offline")
     dot = STATUS_COLORS.get(status, STATUS_COLORS["offline"])
     status_label = STATUS_LABELS.get(status, "Offline")
-    card_height, activity = activity_block(data)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{card_height}" viewBox="0 0 420 {card_height}" role="img" aria-label="Mashiro on Discord">
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    for mode, theme in THEMES.items():
+        tag = ""
+        if guild.get("tag") and guild.get("identity_enabled", True):
+            tag_text = html.escape(guild["tag"])
+            tag_width = 36 + 13 * len(guild["tag"])
+            badge_image = (
+                f'<image href="data:image/png;base64,{badge}" x="238" y="34" '
+                f'width="16" height="16"/>'
+                if badge
+                else ""
+            )
+            tag = (
+                f'<rect x="232" y="30" width="{tag_width}" height="24" rx="6" '
+                f'fill="{theme["tag_bg"]}"/>'
+                f"{badge_image}"
+                f'<text x="258" y="46" font-family="{FONT}" font-size="13" '
+                f'font-weight="500" fill="{theme["tag_ink"]}">{tag_text}</text>'
+            )
+        card_height, activity = activity_block(data, theme)
+        name_stroke = (
+            f' stroke="{theme["name_stroke"]}" stroke-opacity="0.35" '
+            f'stroke-width="1.2"'
+            if theme["name_stroke"] != "none"
+            else ""
+        )
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{card_height}" viewBox="0 0 420 {card_height}" role="img" aria-label="Mashiro on Discord">
   <title>Mashiro on Discord</title>
   <defs>
-    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0">{stops}</linearGradient>
     <clipPath id="avatar"><circle cx="48" cy="48" r="32"/></clipPath>
   </defs>
-  <rect width="420" height="{card_height}" rx="16" fill="#1A1C1F"/>
+  <rect width="420" height="{card_height}" rx="16" fill="{theme['outer']}"/>
+  <rect x="8" y="8" width="404" height="{card_height - 16}" rx="12" fill="{theme['panel']}" fill-opacity="{theme['panel_opacity']}" stroke="{theme['border']}" stroke-opacity="{theme['border_opacity']}"/>
   <image href="data:image/png;base64,{avatar}" x="16" y="16" width="64" height="64" clip-path="url(#avatar)"/>
   {decor_image}
-  <circle cx="72" cy="72" r="9" fill="{dot}" stroke="#1A1C1F" stroke-width="4"/>
-  <g fill="url(#prism)" transform="translate(96 54) scale(0.58)">{NAME_PATHS}</g>
+  <circle cx="72" cy="72" r="9" fill="{dot}" stroke="{theme['panel']}" stroke-width="4"/>
+  <g fill="#F472B6" transform="translate(96 54) scale(0.58)">{NAME_PATHS}</g>
   {tag}
-  <text x="98" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#B5BAC1">{status_label}</text>
-  <line x1="16" y1="104" x2="404" y2="104" stroke="#2E3035" stroke-width="1"/>
+  <text x="98" y="76" font-family="{FONT}" font-size="13" fill="{theme['muted']}">{status_label}</text>
+  <line x1="16" y1="104" x2="404" y2="104" stroke="{theme['divider']}" stroke-width="1"/>
   {activity}
 </svg>
-'''
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"Wrote {OUTPUT} ({len(svg)} bytes), status={status}")
-
+"""
+        output = OUTPUT.with_name(f"discord-card-{mode}.svg")
+        output.write_text(svg, encoding="utf-8")
+        print(f"Wrote {output} ({len(svg)} bytes), status={status}")
+    # Keep the unsuffixed file as the dark variant for older links.
+    OUTPUT.write_text(
+        OUTPUT.with_name("discord-card-dark.svg").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
 
 if __name__ == "__main__":
     main()

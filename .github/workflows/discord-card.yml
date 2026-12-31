@@ -19,12 +19,12 @@ jobs:
       - run: python scripts/update_discord_card.py
       - name: Commit if changed
         run: |
-          if git diff --quiet -- assets/discord-card.svg; then
+          if git diff --quiet -- assets/discord-card-dark.svg assets/discord-card-light.svg assets/discord-card.svg; then
             echo "Discord card unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/discord-card.svg
+          git add assets/discord-card-dark.svg assets/discord-card-light.svg assets/discord-card.svg
           git commit -m "Update Discord presence card"
           git push
