@@ -87,6 +87,32 @@ def format_duration(seconds):
     return f"{minutes:02d}:{secs:02d}"
 
 
+def text_width(text, font_size=13):
+    width = 0.0
+    for char in text:
+        if ord(char) >= 0x1100:  # CJK and other wide glyphs
+            width += font_size
+        elif char == " ":
+            width += font_size * 0.28
+        elif char in "ilj.,'!|":
+            width += font_size * 0.25
+        elif char in "mwMW":
+            width += font_size * 0.85
+        elif char.isupper():
+            width += font_size * 0.68
+        else:
+            width += font_size * 0.52
+    return width
+
+
+def truncate(text, max_width, font_size=13):
+    if text_width(text, font_size) <= max_width:
+        return text
+    while text and text_width(text + "…", font_size) > max_width:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
+
 ACTIVITY_HEADERS = {
     0: "Playing",
     1: "Streaming",
@@ -105,41 +131,45 @@ def activity_block(data, theme):
         None,
     )
     if not activities:
-        text = html.escape(custom or "I'm not currently doing anything!")
-        return 150, (
-            f'<text x="16" y="124" font-family="{FONT}" font-size="10" '
+        text = html.escape(truncate(custom or "I'm not currently doing anything!", 372))
+        return 156, (
+            f'<text x="24" y="130" font-family="{FONT}" font-size="10" '
             f'font-weight="700" letter-spacing="1.5" fill="{theme['header']}">ACTIVITY</text>'
-            f'<text x="16" y="142" font-family="{FONT}" font-size="13" '
+            f'<text x="24" y="148" font-family="{FONT}" font-size="13" '
             f'fill="{theme['ink']}">{text}</text>'
         )
 
     activity = activities[0]
-    name = html.escape(activity.get("name", ""))
+    name = html.escape(truncate(activity.get("name", ""), 300))
     header = html.escape(
-        f"{ACTIVITY_HEADERS.get(activity.get('type'), 'Playing')} "
-        f"{activity.get('name', '')}".upper()
+        truncate(
+            f"{ACTIVITY_HEADERS.get(activity.get('type'), 'Playing')} "
+            f"{activity.get('name', '')}".upper(),
+            340,
+            font_size=10,
+        )
     )
     large = asset_data_uri(activity, "large_image")
     small = asset_data_uri(activity, "small_image")
     images = ""
     if large:
         images += (
-            f'<clipPath id="activity-large"><rect x="16" y="134" width="60" '
+            f'<clipPath id="activity-large"><rect x="24" y="140" width="60" '
             f'height="60" rx="8"/></clipPath>'
-            f'<image href="{large}" x="16" y="134" width="60" height="60" '
+            f'<image href="{large}" x="24" y="140" width="60" height="60" '
             f'clip-path="url(#activity-large)"/>'
         )
     if small:
         images += (
-            f'<circle cx="70" cy="188" r="13" fill="{theme['panel']}"/>'
-            f'<clipPath id="activity-small"><circle cx="70" cy="188" r="11"/></clipPath>'
-            f'<image href="{small}" x="59" y="177" width="22" height="22" '
+            f'<circle cx="78" cy="194" r="13" fill="{theme['panel']}"/>'
+            f'<clipPath id="activity-small"><circle cx="78" cy="194" r="11"/></clipPath>'
+            f'<image href="{small}" x="67" y="183" width="22" height="22" '
             f'clip-path="url(#activity-small)"/>'
         )
     lines = [f'<tspan font-weight="700" fill="{theme['ink']}">{name}</tspan>']
     for key in ("details", "state"):
         if activity.get(key):
-            lines.append(html.escape(str(activity[key])[:56]))
+            lines.append(html.escape(truncate(str(activity[key]), 300)))
     timestamps = activity.get("timestamps") or {}
     now_ms = int(time.time() * 1000)
     if timestamps.get("end") and timestamps["end"] > now_ms:
@@ -150,16 +180,16 @@ def activity_block(data, theme):
         lines.append(
             f"{format_duration((now_ms - timestamps['start']) / 1000)} elapsed"
         )
-    text_x = 88 if large else 16
+    text_x = 96 if large else 24
     tspans = "".join(
         f'<tspan x="{text_x}" dy="{0 if index == 0 else 18}">{line}</tspan>'
         for index, line in enumerate(lines)
     )
-    return 210, (
-        f'<text x="16" y="124" font-family="{FONT}" font-size="10" '
+    return 216, (
+        f'<text x="24" y="130" font-family="{FONT}" font-size="10" '
         f'font-weight="700" letter-spacing="1.5" fill="{theme['header']}">{header}</text>'
         f"{images}"
-        f'<text x="{text_x}" y="150" font-family="{FONT}" font-size="13" '
+        f'<text x="{text_x}" y="156" font-family="{FONT}" font-size="13" '
         f'fill="{theme['muted']}">{tspans}</text>'
     )
 
@@ -216,7 +246,7 @@ def main():
             f"{decoration['asset']}.webp?size=96"
         )
     decor_image = (
-        f'<image href="data:image/webp;base64,{decor}" x="8" y="8" width="80" height="80"/>'
+        f'<image href="data:image/webp;base64,{decor}" x="16" y="14" width="80" height="80"/>'
         if decor
         else ""
     )
@@ -238,16 +268,16 @@ def main():
             tag_text = html.escape(guild["tag"])
             tag_width = 36 + 13 * len(guild["tag"])
             badge_image = (
-                f'<image href="data:image/png;base64,{badge}" x="238" y="34" '
+                f'<image href="data:image/png;base64,{badge}" x="246" y="40" '
                 f'width="16" height="16"/>'
                 if badge
                 else ""
             )
             tag = (
-                f'<rect x="232" y="30" width="{tag_width}" height="24" rx="6" '
+                f'<rect x="240" y="36" width="{tag_width}" height="24" rx="6" '
                 f'fill="{theme["tag_bg"]}"/>'
                 f"{badge_image}"
-                f'<text x="258" y="46" font-family="{FONT}" font-size="13" '
+                f'<text x="266" y="52" font-family="{FONT}" font-size="13" '
                 f'font-weight="500" fill="{theme["tag_ink"]}">{tag_text}</text>'
             )
         card_height, activity = activity_block(data, theme)
@@ -260,17 +290,17 @@ def main():
         svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{card_height}" viewBox="0 0 420 {card_height}" role="img" aria-label="Mashiro on Discord">
   <title>Mashiro on Discord</title>
   <defs>
-    <clipPath id="avatar"><circle cx="48" cy="48" r="32"/></clipPath>
+    <clipPath id="avatar"><circle cx="56" cy="54" r="32"/></clipPath>
   </defs>
   <rect width="420" height="{card_height}" rx="16" fill="{theme['outer']}"/>
-  <rect x="8" y="8" width="404" height="{card_height - 16}" rx="12" fill="{theme['panel']}" fill-opacity="{theme['panel_opacity']}" stroke="{theme['border']}" stroke-opacity="{theme['border_opacity']}"/>
-  <image href="data:image/png;base64,{avatar}" x="16" y="16" width="64" height="64" clip-path="url(#avatar)"/>
+  <rect x="12" y="12" width="396" height="{card_height - 24}" rx="12" fill="{theme['panel']}" fill-opacity="{theme['panel_opacity']}" stroke="{theme['border']}" stroke-opacity="{theme['border_opacity']}"/>
+  <image href="data:image/png;base64,{avatar}" x="24" y="22" width="64" height="64" clip-path="url(#avatar)"/>
   {decor_image}
-  <circle cx="72" cy="72" r="9" fill="{dot}" stroke="{theme['panel']}" stroke-width="4"/>
-  <g fill="#F472B6" transform="translate(96 54) scale(0.58)">{NAME_PATHS}</g>
+  <circle cx="80" cy="78" r="9" fill="{dot}" stroke="{theme['panel']}" stroke-width="4"/>
+  <g fill="#F472B6" transform="translate(104 60) scale(0.58)">{NAME_PATHS}</g>
   {tag}
-  <text x="98" y="76" font-family="{FONT}" font-size="13" fill="{theme['muted']}">{status_label}</text>
-  <line x1="16" y1="104" x2="404" y2="104" stroke="{theme['divider']}" stroke-width="1"/>
+  <text x="106" y="82" font-family="{FONT}" font-size="13" fill="{theme['muted']}">{status_label}</text>
+  <line x1="24" y1="110" x2="396" y2="110" stroke="{theme['divider']}" stroke-width="1"/>
   {activity}
 </svg>
 """
