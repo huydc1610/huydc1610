@@ -200,8 +200,7 @@ THEMES = {
         "outer": "#1A1C1F",
         "panel": "#1A1C1F",
         "panel_opacity": "0.94",
-        "border": "#FFFFFF",
-        "border_opacity": "0.08",
+        "border": "#2E3035",
         "ink": "#F2F3F5",
         "muted": "#B5BAC1",
         "header": "#949BA4",
@@ -214,8 +213,7 @@ THEMES = {
         "outer": "#FFFFFF",
         "panel": "#FFFFFF",
         "panel_opacity": "0.94",
-        "border": "#000000",
-        "border_opacity": "0.08",
+        "border": "#D0D7DE",
         "ink": "#2E3338",
         "muted": "#5C5E66",
         "header": "#6D6F78",
@@ -293,8 +291,7 @@ def main():
   <defs>
     <clipPath id="avatar"><circle cx="56" cy="54" r="32"/></clipPath>
   </defs>
-  <rect width="420" height="{card_height}" rx="16" fill="{theme['outer']}"/>
-  <rect x="12" y="12" width="396" height="{card_height - 24}" rx="12" fill="{theme['panel']}" fill-opacity="{theme['panel_opacity']}" stroke="{theme['border']}" stroke-opacity="{theme['border_opacity']}"/>
+  <rect x="0.5" y="0.5" width="419" height="{card_height - 1}" rx="16" fill="{theme['outer']}" stroke="{theme['border']}"/>
   <image href="data:image/png;base64,{avatar}" x="24" y="22" width="64" height="64" clip-path="url(#avatar)"/>
   {decor_image}
   <circle cx="80" cy="78" r="9" fill="{dot}" stroke="{theme['panel']}" stroke-width="4"/>
