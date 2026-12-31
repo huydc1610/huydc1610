@@ -185,7 +185,8 @@ def activity_block(data, theme):
         f'<tspan x="{text_x}" dy="{0 if index == 0 else 18}">{line}</tspan>'
         for index, line in enumerate(lines)
     )
-    return 216, (
+    card_height = max(216, 156 + 18 * (len(lines) - 1) + 24)
+    return card_height, (
         f'<text x="24" y="130" font-family="{FONT}" font-size="10" '
         f'font-weight="700" letter-spacing="1.5" fill="{theme['header']}">{header}</text>'
         f"{images}"
@@ -196,7 +197,7 @@ def activity_block(data, theme):
 
 THEMES = {
     "dark": {
-        "outer": "#111214",
+        "outer": "#1A1C1F",
         "panel": "#1A1C1F",
         "panel_opacity": "0.94",
         "border": "#FFFFFF",
@@ -210,7 +211,7 @@ THEMES = {
         "name_stroke": "none",
     },
     "light": {
-        "outer": "#F2F3F5",
+        "outer": "#FFFFFF",
         "panel": "#FFFFFF",
         "panel_opacity": "0.94",
         "border": "#000000",
