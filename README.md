@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hi-huy-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hi-huy-light.svg">
-    <img alt="Hi, I'm Huy" src="assets/hi-huy-dark.svg" height="48">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hi-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hi-light.svg">
+    <img alt="Hi, I'm Huy" src="assets/hi-dark.svg" height="48">
   </picture>
 </p>
 
@@ -13,11 +13,7 @@
 
 <p align="center">
   <a href="https://discord.com/users/960541228422815824" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=dark&hide_frame=true&hide_effect=true&animated=false">
-      <source media="(prefers-color-scheme: light)" srcset="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=light&hide_frame=true&hide_effect=true&animated=false">
-      <img alt="Discord Presence" src="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=dark&hide_frame=true&hide_effect=true&animated=false">
-    </picture>
+    <img alt="Mashiro on Discord" src="assets/discord-card.svg">
   </a>
 </p>
 
