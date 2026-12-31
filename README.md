@@ -4,32 +4,34 @@
   <ul align="center" style="list-style: none">
     <summary>
       <h1>
-        👋 Hi, my name is Huy
+        Hi, my name is Huy
       </h1>
     </summary>
   </ul>
 </div>
 
 **<h3 align="center">Connect with me:</h3>** 
-<p align="center"><a href="mailto:conghuy16102005@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://twitter.com/@harukykun" target="_blank"><img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=X&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://www.youtube.com/@mashirouwu" target="_blank"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="28" style="margin-right: 8px"></a></p>
+<p align="center"><a href="mailto:conghuy16102005@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://twitter.com/@harukykun" target="_blank"><img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=X&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://www.youtube.com/@mashirouwu" target="_blank"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://discord.com/users/960541228422815824" target="_blank"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="28" style="margin-right: 8px"></a></p>
 
 <p align="center">
   <a href="https://discord.com/users/960541228422815824" target="_blank">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://lanyard.cnrad.dev/api/960541228422815824?theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://lanyard.cnrad.dev/api/960541228422815824?theme=light">
-      <img alt="Discord Presence" src="https://lanyard.cnrad.dev/api/960541228422815824?theme=dark">
+      <source media="(prefers-color-scheme: dark)" srcset="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=dark&hide_frame=true&hide_effect=true&animated=false">
+      <source media="(prefers-color-scheme: light)" srcset="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=light&hide_frame=true&hide_effect=true&animated=false">
+      <img alt="Discord Presence" src="https://discord-pulse-lian.vercel.app/api/960541228422815824?theme=member&mode=dark&hide_frame=true&hide_effect=true&animated=false">
     </picture>
   </a>
 </p>
 
-Applied AI engineer building practical AI systems and automation tools — from model integration and media processing pipelines to always-on Discord bots and desktop applications running on self-managed infrastructure. I focus on systems that hold up in real use: secure by default, measurable in performance, and maintained end to end.
+**<h3 align="left">About</h3>**
 
-**<h3 align="left">Rapid Fire</h3>**
+Applied AI engineer building practical AI systems and automation tools, currently focused on applied AI, data mining, and turning personal tools into reliable products. I care about systems that hold up in real use: secure by default, measurable in performance, and maintained end to end.
 
-- **Currently focused on:** applied AI, data mining, and turning personal tools into reliable products
-- **Ask me about:** Machine Learning, Deep Learning, Reinforcement Learning, Transformers
-- **Usually building:** automation tools, Discord bots, and self-hosted services
+**<h3 align="left">What I Do</h3>**
+
+- **Applied AI & ML** — integrating models into practical products, across Machine Learning, Deep Learning, Reinforcement Learning, and Transformers
+- **Automation** — desktop tools, media processing pipelines, and Discord bots that remove manual work
+- **Self-hosted systems** — always-on services on Linux VPS with process supervision, HTTPS, and security hardening
 
  **<h3 align="left">Skills</h3>**
 
