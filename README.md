@@ -21,18 +21,15 @@
   </a>
 </p>
 
-**<h3 align="left">About</h3>**
+### About Me
+I'm focusing on Artificial Intelligence, while also exploring web development to bring ideas to life. I enjoy building practical products and tools — ranging from utilities for my own workflow to projects built for the communities I'm part of.
 
-Applied AI engineer building practical AI systems and automation tools, currently focused on applied AI, data mining, and turning personal tools into reliable products. I care about systems that hold up in real use: secure by default, measurable in performance, and maintained end to end.
+### What I Do
+- **Applied AI & ML** — Building and integrating models into practical products, working with Deep Learning, Computer Vision, Reinforcement Learning, and Transformers.
+- **Web Development** — Developing full-stack web applications and backend APIs (Python, Node.js, Laravel) to turn ideas into usable products.
+- **Automation & Tools** — Creating desktop utilities, media processing pipelines, and automated background services to eliminate repetitive workflows.
 
-**<h3 align="left">What I Do</h3>**
-
-- **Applied AI & ML** — integrating models into practical products, across Machine Learning, Deep Learning, Reinforcement Learning, and Transformers
-- **Automation** — desktop tools, media processing pipelines, and Discord bots that remove manual work
-- **Self-hosted systems** — always-on services on Linux VPS with process supervision, HTTPS, and security hardening
-
- **<h3 align="left">Skills</h3>**
-
+### Skill
 <table>
   <tr>
     <td width="30%"><strong>Languages</strong></td>
@@ -40,6 +37,14 @@ Applied AI engineer building practical AI systems and automation tools, currentl
       <img src="https://img.shields.io/badge/Python-306998?style=for-the-badge&logo=python&logoColor=white" alt="Python">
       <img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1C" alt="JavaScript">
       <img src="https://img.shields.io/badge/Ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white" alt="Ruby">
+      <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go">
+      <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
+    </td>
+  </tr>
+  <tr>
+    <td width="30%"><strong>Frameworks</strong></td>
+    <td width="70%">
+      <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
     </td>
   </tr>
   <tr>
@@ -73,7 +78,7 @@ Applied AI engineer building practical AI systems and automation tools, currentl
   </tr>
 </table>
 
- **<h3 align="left">GitHub Stats</h3>**
+### Github Status
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huydc1610/huydc1610/pacman-output/pacman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huydc1610/huydc1610/pacman-output/pacman-contribution-graph.svg">
