@@ -1,14 +1,12 @@
 ![👋 Hi, my name is Mashiro](https://static.wixstatic.com/media/53fad0_ce0704caa0174d6aa9b2b8101a62fa77~mv2.gif)
 
-<div id="toc">
-  <ul align="center" style="list-style: none">
-    <summary>
-      <h1>
-        Hi, my name is Huy
-      </h1>
-    </summary>
-  </ul>
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hi-huy-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hi-huy-light.svg">
+    <img alt="Hi, I'm Huy" src="assets/hi-huy-dark.svg" height="48">
+  </picture>
+</p>
 
 **<h3 align="center">Connect with me:</h3>** 
 <p align="center"><a href="mailto:conghuy16102005@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://twitter.com/@harukykun" target="_blank"><img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=X&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://www.youtube.com/@mashirouwu" target="_blank"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="28" style="margin-right: 8px"></a> <a href="https://discord.com/users/960541228422815824" target="_blank"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="28" style="margin-right: 8px"></a></p>
